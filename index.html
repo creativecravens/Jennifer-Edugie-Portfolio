@@ -201,6 +201,45 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
   .sheetview[hidden]{display:grid}
   .band,.hero{break-inside:avoid}
 }
+
+/* ---------- resume: career as a dimension string ---------- */
+.res-head{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(1.5rem,4vw,4rem);align-items:end;margin-bottom:clamp(2.4rem,5vw,3.6rem)}
+.res-head p{margin:0 0 1.4rem;color:rgba(238,240,234,.8);font-size:1.12rem}
+.career{display:grid;grid-template-columns:minmax(6.4rem,9fr) minmax(6.4rem,34fr) minmax(6.4rem,36fr) minmax(6.4rem,10fr);list-style:none;margin:0 0 clamp(3rem,6vw,4.6rem);padding:0;border-top:1.5px solid var(--brass-light);position:relative}
+.career::before{content:"";position:absolute;right:0;top:-13px;height:25px;width:1.5px;background:var(--brass-light)}
+.career::after{content:"";position:absolute;right:-8px;top:-1.5px;width:17px;height:2px;background:var(--brass-light);transform:rotate(-45deg)}
+.career li{position:relative;padding:1.8rem 1.1rem 0 0;min-width:0}
+.career li::before{content:"";position:absolute;left:0;top:-13px;height:25px;width:1.5px;background:var(--brass-light)}
+.career li::after{content:"";position:absolute;left:-8px;top:-1.5px;width:17px;height:2px;background:var(--brass-light);transform:rotate(-45deg)}
+.career .dim{display:block;color:var(--brass-light);margin-bottom:.7rem}
+.career h3{font-family:var(--display);font-size:clamp(1.15rem,1.7vw,1.45rem);line-height:1.15;margin-bottom:.35rem}
+.career .seat{margin:0;font-size:.95rem;color:rgba(238,240,234,.78)}
+.career .held{display:block;margin-top:.55rem;color:rgba(238,240,234,.5)}
+.res-note{margin:-1.6rem 0 clamp(3rem,6vw,4.6rem);color:rgba(238,240,234,.5)}
+.job + .job{margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(3rem,6vw,5rem);border-top:1px solid var(--rule-light)}
+.schedule{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1.6rem,3vw,3rem);margin-top:clamp(3rem,6vw,5rem);padding-top:clamp(2.2rem,4vw,3.2rem);border-top:1.5px solid var(--brass-light)}
+.schedule h3{font-family:var(--display);font-weight:400;font-size:1.3rem;color:var(--brass-light);margin-bottom:1rem}
+.schedule ul{display:flex;flex-wrap:wrap;gap:.45rem}
+.schedule li{border:1px solid var(--rule-light);border-radius:999px;padding:.32rem .85rem;font-size:.88rem;color:rgba(238,240,234,.86)}
+.schedule .deg{font-family:var(--display);font-size:1.25rem;line-height:1.25;margin:0 0 .4rem}
+.schedule .where{margin:0;font-size:1rem;color:rgba(238,240,234,.8)}
+.schedule .when{display:block;margin-top:.55rem;color:rgba(238,240,234,.5)}
+@media (max-width:980px){
+  .res-head{grid-template-columns:minmax(0,1fr)}
+  .career{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:2.4rem;border-top:0}
+  .career::before,.career::after{display:none}
+  .career li{border-top:1.5px solid var(--brass-light);padding-right:.8rem}
+  .career li::before{top:-14px}
+  .career li::after{top:-2.5px}
+  .schedule{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:620px){
+  .career{grid-template-columns:minmax(0,1fr);row-gap:2rem}
+  .schedule{grid-template-columns:minmax(0,1fr)}
+}
+@media print{
+  .career li,.job{break-inside:avoid}
+}
 </style>
 </head>
 <body>
@@ -213,7 +252,7 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
       <ul>
         <li><a href="#profile">Profile</a></li>
         <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
+        <li><a href="#resume">Resume</a></li>
         <li><a href="#capabilities">Capabilities</a></li>
         <li><a href="#process">Process</a></li>
         <li><a href="#contact">Contact</a></li>
@@ -233,6 +272,7 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
         <p class="lede">Contemporary spaces, thoughtful details, purposeful design. I plan commercial interiors and produce the drawings that get them permitted and built.</p>
         <div class="actions">
           <a class="btn btn-solid" href="#work">See the drawing set</a>
+          <a class="btn btn-line" href="#resume">Resume</a>
           <a class="btn btn-line" href="#contact">Contact Jennifer</a>
         </div>
       </div>
@@ -366,15 +406,49 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
   </div>
 </section>
 
-<section class="band band-dark" id="experience">
+<section class="band band-dark" id="resume">
   <div class="wrap">
-    <div class="head">
-      <h2>From design intent to buildable information</h2>
-      <p>Design development, technical documentation, and coordination on live commercial projects.</p>
+    <div class="res-head">
+      <div>
+        <h2>From the showroom floor to the permit set</h2>
+      </div>
+      <div>
+        <p>The full professional record: four roles across commercial and residential interiors, the education behind them, and the software the drawings are made in.</p>
+        <a class="btn btn-solid" href="jennifer-edugie-resume.pdf" download>Download the resume (PDF)</a>
+      </div>
     </div>
+
+    <ol class="career">
+      <li>
+        <span class="dim lettering">2019 to 2020</span>
+        <h3>Design Within Reach</h3>
+        <p class="seat">Design Consultant, Dallas</p>
+        <span class="held lettering">9 months</span>
+      </li>
+      <li>
+        <span class="dim lettering">2020 to 2023</span>
+        <h3>Euro Design Build</h3>
+        <p class="seat">Interior Designer, Richardson</p>
+        <span class="held lettering">2 years 10 months</span>
+      </li>
+      <li>
+        <span class="dim lettering">2023 to 2026</span>
+        <h3>Cortland Design</h3>
+        <p class="seat">Interior Designer, Dallas</p>
+        <span class="held lettering">3 years</span>
+      </li>
+      <li>
+        <span class="dim lettering">2026 to present</span>
+        <h3>HG&amp;Co.</h3>
+        <p class="seat">Interior Designer, Dallas and Fort Worth</p>
+        <span class="held lettering">Current</span>
+      </li>
+    </ol>
+    <p class="res-note lettering">Dimension string: each span is drawn in proportion to the time held</p>
+
     <div class="job">
       <div>
-        <h3>Interior Designer, HG&amp;Co</h3>
+        <h3>Interior Designer, HG&amp;Co.</h3>
         <span class="when lettering">March 2026 to present</span>
       </div>
       <div>
@@ -382,8 +456,93 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
         <ul class="duties">
           <li><h4>Permit-ready drawings</h4><p>Create drawing packages that support the permitting process and communicate design intent.</p></li>
           <li><h4>Site coordination</h4><p>Walk project sites with engineers and project managers to understand existing conditions, building systems, and construction considerations.</p></li>
-          <li><h4>Client design meetings</h4><p>Take part in design meetings with clients to review and finalize design direction before construction begins.</p></li>
+          <li><h4>Client design meetings</h4><p>Lead design meetings to review concepts, present selections, and finalize direction before construction begins.</p></li>
           <li><h4>Design-to-construction awareness</h4><p>Weigh design decisions against site conditions, technical requirements, and project execution.</p></li>
+          <li><h4>FF&amp;E and finishes</h4><p>Select and specify furniture, fixtures, equipment, materials, finishes, and color palettes.</p></li>
+          <li><h4>Concept development</h4><p>Develop interior concepts that hold client vision, function, and project requirements together.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div>
+        <h3>Interior Designer, Cortland Design</h3>
+        <span class="when lettering">March 2023 to February 2026, Dallas</span>
+      </div>
+      <div>
+        <p class="sum">Led multifamily interior projects from concept to completion, keeping each design aligned with brand identity and client vision while carrying the budget, schedule, and documentation behind it.</p>
+        <ul class="duties">
+          <li><h4>Project leadership</h4><p>Led multifamily design projects end to end, from first concept through final installation.</p></li>
+          <li><h4>FF&amp;E and palettes</h4><p>Sourced, specified, and presented furniture selections, finish palettes, and layouts.</p></li>
+          <li><h4>Consultant coordination</h4><p>Worked alongside architects, project managers, and contractors to support clean execution.</p></li>
+          <li><h4>Budgets and documentation</h4><p>Oversaw budgets, timelines, and construction documentation across several projects at once.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div>
+        <h3>Interior Designer, Euro Design Build</h3>
+        <span class="when lettering">May 2020 to February 2023, Richardson</span>
+      </div>
+      <div>
+        <p class="sum">Partnered with homeowners on luxury remodels, from the first concept through final installation, and brought sustainable materials into the studio's working library.</p>
+        <ul class="duties">
+          <li><h4>Luxury remodels</h4><p>Worked with clients to shape high-end home remodels from initial design to installation.</p></li>
+          <li><h4>Revit renderings</h4><p>Produced Revit renderings and mood boards to carry design vision and detail to the client.</p></li>
+          <li><h4>Sourcing and vendors</h4><p>Managed sourcing, procurement, and vendor relationships for fixtures and finishes.</p></li>
+          <li><h4>Sustainable materials</h4><p>Introduced sustainable materials and rebuilt the design library to speed up the studio's workflow.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="job">
+      <div>
+        <h3>Design Consultant, Design Within Reach</h3>
+        <span class="when lettering">August 2019 to April 2020, Dallas</span>
+      </div>
+      <div>
+        <p class="sum">Delivered design solutions for residential and commercial clients from a showroom floor, pairing space planning and 3D visuals with consultative selling and client relationships.</p>
+        <ul class="duties">
+          <li><h4>Space plans and 3D visuals</h4><p>Designed space plans and 3D visuals that carried client presentations.</p></li>
+          <li><h4>Residential and commercial</h4><p>Developed design solutions for both residential and commercial clients.</p></li>
+          <li><h4>Custom order logistics</h4><p>Coordinated logistics for custom furniture orders and client installations.</p></li>
+          <li><h4>Showroom experience</h4><p>Represented the brand through curated showroom experiences and ongoing client relationships.</p></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="schedule">
+      <div>
+        <h3>Education</h3>
+        <p class="deg">Bachelor of Fine Arts, Interior Design</p>
+        <p class="where">The Art Institute of Dallas</p>
+        <span class="when lettering">2014 to 2019</span>
+      </div>
+      <div>
+        <h3>Software</h3>
+        <ul>
+          <li>AutoCAD</li>
+          <li>Revit</li>
+          <li>SketchUp</li>
+          <li>Adobe Creative Suite</li>
+          <li>3D renderings</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Technical</h3>
+        <ul>
+          <li>Permit-ready drawings</li>
+          <li>Construction documentation and detailing</li>
+          <li>Space planning</li>
+          <li>FF&amp;E specification</li>
+          <li>Materials and finish selection</li>
+          <li>Field measurements and existing conditions</li>
+          <li>Pre-construction coordination</li>
+          <li>Site walkthroughs</li>
+          <li>Engineer and project manager collaboration</li>
+          <li>Client design meetings and presentations</li>
+          <li>Visual merchandising</li>
         </ul>
       </div>
     </div>
@@ -497,13 +656,13 @@ dialog::backdrop{background:rgba(15,21,19,.82)}
 
 <script>
 /* ============================================================
-   JENNIFER: add your contact details here, between the quotes.
-   Any line left empty shows a reminder on the page instead.
+   JENNIFER: your contact details. Edit between the quotes.
+   Any line left empty is simply left off the page.
    ============================================================ */
 var CONTACT = {
-  email:    "",   // e.g. "jennifer@yourdomain.com"
-  phone:    "",   // e.g. "(214) 555-0100"
-  location: "",   // e.g. "Dallas, Texas"
+  email:    "Jedugie@outlook.com",
+  phone:    "(469) 274-4755",
+  location: "Dallas-Fort Worth, Texas",
   linkedin: ""    // full link, e.g. "https://www.linkedin.com/in/your-name"
 };
 
@@ -514,9 +673,10 @@ var CONTACT = {
     ["Location", CONTACT.location, function(v){return v;}],
     ["LinkedIn", CONTACT.linkedin, function(v){return '<a href="'+v+'" target="_blank" rel="noopener">'+v.replace(/^https?:\/\/(www\.)?/,'')+'</a>';}]
   ];
-  document.getElementById('details').innerHTML = rows.map(function(r){
-    var val = r[1] ? r[2](r[1]) : '<span class="todo">Add your '+r[0].toLowerCase()+' in the file</span>';
-    return '<div><dt class="lettering">'+r[0]+'</dt><dd>'+val+'</dd></div>';
+  document.getElementById('details').innerHTML = rows.filter(function(r){
+    return !!r[1];
+  }).map(function(r){
+    return '<div><dt class="lettering">'+r[0]+'</dt><dd>'+r[2](r[1])+'</dd></div>';
   }).join('');
 
   var tabs = [].slice.call(document.querySelectorAll('.tab'));
